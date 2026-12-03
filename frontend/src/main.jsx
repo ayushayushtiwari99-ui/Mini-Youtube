@@ -1,10 +1,75 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import { Provider } from "react-redux";
+import store from "./store/store.js";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Protected from "./components/Protected.jsx";
+import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
+import Signup from "./pages/Signup.jsx";
+import VideoDetail from "./pages/VideoDetail.jsx";
+import UploadVideo from "./pages/UploadVideo.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const router = createBrowserRouter([
+    {
+        path: "/",
+        element: <App />,
+        children: [
+            {
+                path: "/",
+                element: <Home />
+            },
+            {
+                path: "/login",
+                element: (
+                    <Protected authentication={false}>
+                        <Login />
+                    </Protected>
+                )
+            },
+            {
+                path: "/signup",
+                element: (
+                    <Protected authentication={false}>
+                        <Signup />
+                    </Protected>
+                )
+            },
+            {
+                path: "/watch/:vedioid",
+                element: (
+                    <Protected authentication={true}>
+                        <VideoDetail />
+                    </Protected>
+                )
+            },
+            {
+                path: "/upload",
+                element: (
+                    <Protected authentication={true}>
+                        <UploadVideo />
+                    </Protected>
+                )
+            },
+            {
+                path: "/dashboard",
+                element: (
+                    <Protected authentication={true}>
+                        <Dashboard />
+                    </Protected>
+                )
+            }
+        ]
+    }
+]);
+
+createRoot(document.getElementById("root")).render(
+    <StrictMode>
+        <Provider store={store}>
+            <RouterProvider router={router} />
+        </Provider>
+    </StrictMode>
+);

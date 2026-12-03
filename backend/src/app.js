@@ -29,13 +29,4 @@ app.use("/api/v1/comments", commentRouter)
 app.use("/api/v1/subscriptions", subscriberRouter)
 app.use("/api/v1/dashboard", dashboardRouter)
 
-app.get("/data", (req,res) => {
-     res.json({
-        name: "ayush",
-        age: 32
-     })
-})
-
-
-
 export {app}

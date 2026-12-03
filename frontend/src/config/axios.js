@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://mini-youtube-io8m.onrender.com",
+    baseURL: import.meta.env.VITE_API_KEY,
     withCredentials: true
 });
 
